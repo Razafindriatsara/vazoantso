@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
 import '../models/song_folder.dart';
+import '../services/song_downloader.dart';
 import '../services/storage_service.dart';
 import 'audio_player_screen.dart';
 import 'pdf_viewer_screen.dart';
@@ -177,6 +178,12 @@ class _FolderScreenState extends State<FolderScreen> {
       appBar: AppBar(
         title: Text(_folder.title),
         actions: [
+          if (_folder.filledSlots > 0)
+            IconButton(
+              icon: const Icon(Icons.download),
+              tooltip: 'Tout télécharger (.zip)',
+              onPressed: () => SongDownloader.downloadFolder(context, _folder),
+            ),
           IconButton(
             icon: const Icon(Icons.edit),
             tooltip: 'Renommer',
@@ -217,6 +224,8 @@ class _FolderScreenState extends State<FolderScreen> {
             switch (action) {
               case 'open':
                 _open(slot);
+              case 'download':
+                SongDownloader.downloadSlot(context, _folder, slot);
               case 'import':
                 _import(slot);
               case 'delete':
@@ -229,6 +238,12 @@ class _FolderScreenState extends State<FolderScreen> {
                 value: 'open',
                 child: ListTile(
                     leading: Icon(Icons.play_arrow), title: Text('Ouvrir')),
+              ),
+            if (exists)
+              const PopupMenuItem(
+                value: 'download',
+                child: ListTile(
+                    leading: Icon(Icons.download), title: Text('Télécharger')),
               ),
             PopupMenuItem(
               value: 'import',

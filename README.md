@@ -10,6 +10,7 @@ Application iOS / Android (Flutter) pour organiser des chansons en dossiers.
 - Lecture des lyrics en PDF.
 - Édition du PDF : annotations (surligner, souligner, barrer, gribouillis), modification du texte avec régénération du PDF, remplacement du fichier.
 - Lecteur audio intégré (lecture/pause, ±10 s, barre de progression).
+- Téléchargement : chaque fichier séparément, ou tout le chant dans une archive `titre.zip` (depuis la liste ou l'écran du chant).
 - Stockage 100 % local, fonctionne hors ligne.
 - Fonctionne sur iOS, Android **et le web (PWA)** — voir INSTALLATION.md pour le déploiement GitHub Pages.
 
@@ -51,6 +52,7 @@ flutter build ipa                # iOS (App Store, nécessite un compte dévelop
 - `lib/screens/pdf_viewer_screen.dart` — lecture + annotation PDF.
 - `lib/screens/pdf_text_edit_screen.dart` — édition texte → régénération PDF.
 - `lib/screens/audio_player_screen.dart` — lecteur audio.
+- `lib/services/song_downloader.dart` — téléchargement d'un fichier ou d'un chant complet (.zip).
 
 ## Notes
 

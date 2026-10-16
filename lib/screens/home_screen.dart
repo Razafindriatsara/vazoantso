@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/song_folder.dart';
+import '../services/song_downloader.dart';
 import '../services/storage_service.dart';
 import 'folder_screen.dart';
 
@@ -178,6 +179,8 @@ class _HomeScreenState extends State<HomeScreen> {
       onSelected: (action) {
         if (action.startsWith('move:')) {
           _move(folder, SongStage.fromId(action.substring(5)));
+        } else if (action == 'download') {
+          SongDownloader.downloadFolder(context, folder);
         } else if (action == 'delete') {
           _deleteFolder(folder);
         }
@@ -189,6 +192,14 @@ class _HomeScreenState extends State<HomeScreen> {
             child: ListTile(
               leading: Icon(Icons.arrow_forward, color: _stageColors[target]),
               title: Text('Transférer vers ${target.label}'),
+            ),
+          ),
+        if (folder.filledSlots > 0)
+          const PopupMenuItem(
+            value: 'download',
+            child: ListTile(
+              leading: Icon(Icons.download),
+              title: Text('Télécharger (.zip)'),
             ),
           ),
         const PopupMenuItem(
