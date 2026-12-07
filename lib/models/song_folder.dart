@@ -1,5 +1,7 @@
-/// Les 7 emplacements de fichiers d'une chanson.
+/// Les 8 emplacements de fichiers d'une chanson.
+/// La partition (PDF) vient avant les lyrics.
 enum SongSlot {
+  partition('partition', 'Partition (PDF)'),
   lyrics('lyrics', 'Lyrics (PDF)'),
   instrum('instrum', 'Instrumental'),
   vocalEnsemble('vocal_ensemble', 'Vocal ensemble'),
@@ -54,7 +56,7 @@ enum SongStage {
       (id == 'sehosehatra' ? alitara : vinavina);
 }
 
-/// Un dossier de chanson : un titre + jusqu'à 7 fichiers.
+/// Un dossier de chanson : un titre + jusqu'à 8 fichiers.
 class SongFolder {
   const SongFolder({
     required this.title,

@@ -8,7 +8,7 @@ import '../services/storage_service.dart';
 import 'audio_player_screen.dart';
 import 'pdf_viewer_screen.dart';
 
-/// Écran d'un dossier chanson : les 7 emplacements de fichiers,
+/// Écran d'un dossier chanson : les 8 emplacements de fichiers,
 /// import / lecture / remplacement / suppression, renommage du titre.
 class FolderScreen extends StatefulWidget {
   const FolderScreen({super.key, required this.folder});
@@ -71,7 +71,7 @@ class _FolderScreenState extends State<FolderScreen> {
   }
 
   Future<void> _import(SongSlot slot) async {
-    final isLyrics = slot == SongSlot.lyrics;
+    final pdfOnly = slot == SongSlot.partition || slot == SongSlot.lyrics;
     final result = await FilePicker.platform.pickFiles(
       type: FileType.any,
       withData: true,
@@ -79,7 +79,7 @@ class _FolderScreenState extends State<FolderScreen> {
     final file = result?.files.single;
     if (file == null || file.bytes == null) return;
     final ext = p.extension(file.name).toLowerCase().replaceFirst('.', '');
-    final allowed = isLyrics ? ['pdf'] : [..._audioExts, 'pdf'];
+    final allowed = pdfOnly ? ['pdf'] : [..._audioExts, 'pdf'];
     if (!allowed.contains(ext)) {
       _showError(
           'Format non pris en charge (.$ext). Formats acceptés : ${allowed.join(', ')}.');
@@ -203,7 +203,7 @@ class _FolderScreenState extends State<FolderScreen> {
   Widget _buildSlotTile(SongSlot slot) {
     final name = _folder.fileNameFor(slot);
     final exists = name != null;
-    final icon = slot == SongSlot.lyrics
+    final icon = (slot == SongSlot.partition || slot == SongSlot.lyrics)
         ? Icons.picture_as_pdf
         : (exists && _isPdfName(name)
             ? Icons.picture_as_pdf
@@ -219,7 +219,26 @@ class _FolderScreenState extends State<FolderScreen> {
         ),
         title: Text('${_folder.title}_${slot.suffix}'),
         subtitle: Text(exists ? name : '${slot.label} — aucun fichier'),
-        trailing: PopupMenuButton<String>(
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (exists)
+              IconButton(
+                icon: const Icon(Icons.download),
+                tooltip: 'Télécharger « ${slot.label} »',
+                onPressed: () =>
+                    SongDownloader.downloadSlot(context, _folder, slot),
+              ),
+            _buildSlotMenu(slot, exists),
+          ],
+        ),
+        onTap: exists ? () => _open(slot) : () => _import(slot),
+      ),
+    );
+  }
+
+  Widget _buildSlotMenu(SongSlot slot, bool exists) {
+    return PopupMenuButton<String>(
           onSelected: (action) {
             switch (action) {
               case 'open':
@@ -260,9 +279,6 @@ class _FolderScreenState extends State<FolderScreen> {
                     title: Text('Supprimer')),
               ),
           ],
-        ),
-        onTap: exists ? () => _open(slot) : () => _import(slot),
-      ),
     );
   }
 }

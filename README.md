@@ -5,12 +5,12 @@ Application iOS / Android (Flutter) pour organiser des chansons en dossiers.
 ## Fonctionnalités
 
 - Dossiers nommés par titre de chanson (renommables : le dossier ET tous ses fichiers sont renommés).
-- 7 emplacements par chanson : `titre_lyrics` (PDF), `titre_instrum`, `titre_vocal_ensemble`, `titre_vocal_1` à `titre_vocal_4` (audio MP3/WAV/M4A/AAC/OGG/FLAC ou PDF).
+- 8 emplacements par chanson : `titre_partition` (PDF), `titre_lyrics` (PDF), `titre_instrum`, `titre_vocal_ensemble`, `titre_vocal_1` à `titre_vocal_4` (audio MP3/WAV/M4A/AAC/OGG/FLAC ou PDF).
 - Ajouter / supprimer des dossiers, recherche par nom.
 - Lecture des lyrics en PDF.
 - Édition du PDF : annotations (surligner, souligner, barrer, gribouillis), modification du texte avec régénération du PDF, remplacement du fichier.
 - Lecteur audio intégré (lecture/pause, ±10 s, barre de progression).
-- Téléchargement : chaque fichier séparément, ou tout le chant dans une archive `titre.zip` (depuis la liste ou l'écran du chant).
+- Téléchargement : chaque fichier séparément (bouton de téléchargement sur chaque élément : partition, lyrics, instrumental, vocal ensemble, vocal 1 à 4), ou tout le chant dans une archive `titre.zip` (depuis la liste ou l'écran du chant).
 - Stockage 100 % local, fonctionne hors ligne.
 - Fonctionne sur iOS, Android **et le web (PWA)** — voir INSTALLATION.md pour le déploiement GitHub Pages.
 
@@ -45,7 +45,7 @@ flutter build ipa                # iOS (App Store, nécessite un compte dévelop
 ## Structure du code
 
 - `lib/main.dart` — point d'entrée, thème.
-- `lib/models/song_folder.dart` — modèle dossier + les 7 emplacements.
+- `lib/models/song_folder.dart` — modèle dossier + les 8 emplacements.
 - `lib/services/storage_service.dart` — création/suppression/renommage/import (stockage local dans les documents de l'app).
 - `lib/screens/home_screen.dart` — liste, recherche, ajout, suppression.
 - `lib/screens/folder_screen.dart` — détail d'une chanson, import/ouverture des fichiers.

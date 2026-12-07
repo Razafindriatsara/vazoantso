@@ -221,7 +221,7 @@ class _HomeScreenState extends State<HomeScreen> {
             : Icon(Icons.folder, color: _color),
       ),
       title: Text(folder.title),
-      subtitle: Text('${folder.filledSlots}/7 fichiers'),
+      subtitle: Text('${folder.filledSlots}/${SongSlot.values.length} fichiers'),
       trailing: _reorderable
           ? Row(
               mainAxisSize: MainAxisSize.min,
